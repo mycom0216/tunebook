@@ -21,7 +21,7 @@ python -I -m unittest discover -s tests
 data/cases/      가상 튜닝 사례 9개 (TB-01 ~ TB-09)
 src/tunebook/    chunker · bm25 · rag · lint · evaluate · cli · server
 eval/golden.json 골든셋 (답변 12 + 기권 6)
-docs/            요구사항 분석서·명세서, 개발일정표, 포트폴리오, 순서도
+docs/            요구사항 분석서·명세서, 개발일정표, 포트폴리오, 순서도, 데이터 정의서
 ```
 
 ## 린트 규칙
