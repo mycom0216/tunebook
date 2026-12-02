@@ -1,0 +1,20 @@
+[
+  {"question": "SELECT *를 쓰면 왜 느려지고 어떻게 고치나요?", "expect_doc": "TB-01"},
+  {"question": "커버링 인덱스를 쓰려면 무엇을 바꿔야 하나요?", "expect_doc": "TB-01"},
+  {"question": "WHERE 절에서 DATE() 함수를 쓰면 인덱스를 못 타나요?", "expect_doc": "TB-02"},
+  {"question": "LIKE 앞에 퍼센트를 붙이면 왜 풀스캔이 되나요?", "expect_doc": "TB-03"},
+  {"question": "OR 조건이 많은 쿼리는 어떻게 개선하나요?", "expect_doc": "TB-04"},
+  {"question": "UNION ALL로 바꾸면 얼마나 빨라졌나요?", "expect_doc": "TB-04"},
+  {"question": "OFFSET이 큰 페이징이 느린 이유는?", "expect_doc": "TB-05"},
+  {"question": "키셋 페이지네이션은 어떻게 구현하나요?", "expect_doc": "TB-05"},
+  {"question": "문자열 컬럼을 숫자와 비교하면 어떻게 되나요?", "expect_doc": "TB-06"},
+  {"question": "복합 인덱스 컬럼 순서는 어떻게 정하나요?", "expect_doc": "TB-07"},
+  {"question": "N+1 쿼리 문제는 어떻게 해결했나요?", "expect_doc": "TB-08"},
+  {"question": "COUNT(*)가 대용량 테이블에서 느릴 때 대안은?", "expect_doc": "TB-09"},
+  {"question": "점심 메뉴 추천해줘", "expect_doc": null},
+  {"question": "MongoDB 샤딩 키는 어떻게 고르나요?", "expect_doc": null},
+  {"question": "신입 사원 연차 규정은?", "expect_doc": null},
+  {"question": "쿠버네티스 노드 업그레이드 절차를 알려줘", "expect_doc": null},
+  {"question": "PostgreSQL VACUUM 주기는 어떻게 설정하나요?", "expect_doc": null},
+  {"question": "데드락이 발생하면 어떻게 분석하나요?", "expect_doc": null}
+]

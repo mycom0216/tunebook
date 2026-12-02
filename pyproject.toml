@@ -1,0 +1,12 @@
+[project]
+name = "tunebook"
+version = "0.1.0"
+description = "TuneBook - SQL 슬로우쿼리 튜닝 사례 RAG (근거 인용 + 기권 + SQL 린트)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+tunebook = "tunebook.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
