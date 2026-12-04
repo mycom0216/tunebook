@@ -8,5 +8,14 @@ dependencies = []
 [project.scripts]
 tunebook = "tunebook.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["tunebook", "tunebook._docs", "tunebook._eval"]
+
+[tool.setuptools.package-dir]
+"tunebook" = "src/tunebook"
+"tunebook._docs" = "data/cases"
+"tunebook._eval" = "eval"
+
+[tool.setuptools.package-data]
+"tunebook._docs" = ["*.md"]
+"tunebook._eval" = ["*.json"]

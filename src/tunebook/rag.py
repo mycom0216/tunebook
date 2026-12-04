@@ -6,7 +6,10 @@ from pathlib import Path
 from .bm25 import BM25, tokenize
 from .chunker import Chunk, load_chunks
 
-DEFAULT_DATA = Path(__file__).resolve().parents[2] / "data" / "cases"
+# The wheel includes resources alongside the module; source checkouts
+# keep the original dataset location.
+_bundled_corpus = Path(__file__).resolve().parent / "_docs"
+DEFAULT_DATA = _bundled_corpus if _bundled_corpus.is_dir() else Path(__file__).resolve().parents[2] / "data" / "cases"
 ABSTAIN_MSG = "보유한 튜닝 사례에서 근거를 찾지 못했습니다. 실행 계획(EXPLAIN)과 함께 DBA에게 문의하세요."
 DISCLAIMER = "※ 코퍼스는 학습용 가상 사례입니다. 수치는 실제 성능이 아닙니다."
 

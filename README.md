@@ -16,6 +16,8 @@ python -I -m unittest discover -s tests
 ```
 `lint`는 HIGH 심각도가 있으면 종료코드 1을 반환합니다.
 
+설치 후에는 `python -m pip install .`을 실행하고, 다른 디렉터리에서도 `tunebook eval`로 내장 예제의 평가를 실행할 수 있습니다.
+
 ## 구조
 ```
 data/cases/      가상 튜닝 사례 9개 (TB-01 ~ TB-09)
