@@ -18,6 +18,7 @@ def run_eval(mate: TuneBook, golden_path: str | Path = DEFAULT_GOLDEN) -> dict:
     for it in ans:
         a = mate.ask(it["question"])
         docs: list[str] = []
+        # 지표의 순위 단위는 인용 문장 수가 아니라 문서다. 같은 문서를 여러 번 인용해도 순위 한 자리만 차지한다.
         for c in a.citations:
             if c.doc not in docs:
                 docs.append(c.doc)
@@ -29,6 +30,7 @@ def run_eval(mate: TuneBook, golden_path: str | Path = DEFAULT_GOLDEN) -> dict:
             h3 += 1
         else:
             misses.append(it["question"])
+    # 근거가 없는 사례는 문서 적중률 대신 기권 여부를 평가한다. 답할 수 있는 질문의 오기권율과는 분모가 다르다.
     for it in una:
         if mate.ask(it["question"]).abstained:
             correct_abstain += 1
