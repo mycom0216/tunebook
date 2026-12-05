@@ -25,6 +25,7 @@ def _where_part(sql: str) -> str:
 
 def lint_sql(sql: str) -> list[Finding]:
     s = " ".join(sql.strip().lower().split())
+    # 조건절에 해당하는 패턴만 보려는 간이 분리다. 문자열 리터럴·중첩 쿼리·DB 방언을 모두 파싱하지 않으므로 결과는 실제 실행 계획이 아니라 검토 후보로 해석한다.
     where = _where_part(s)
     out: list[Finding] = []
 

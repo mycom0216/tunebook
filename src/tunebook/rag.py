@@ -56,6 +56,7 @@ class TuneBook:
             return Answer(question, True, ABSTAIN_MSG, 0.0)
         q = tokenize(question)
         cov = self._coverage(q, hits[0][0])
+        # 검색 점수는 어떤 청크가 더 가까운지 정하고, 커버리지는 질의의 중요한 단어 중 실제 근거가 채운 비율이다. 상대 순위가 1위라도 기준 미만이면 답하지 않는다.
         if cov < self.min_coverage:
             return Answer(question, True, ABSTAIN_MSG, round(cov, 3))
         cites = [Citation(self.chunks[i].id, self.chunks[i].doc,
@@ -70,6 +71,7 @@ class TuneBook:
             cand = [(len(qs & set(tokenize(l))), n, l.strip())
                     for n, l in enumerate(c.text.splitlines()) if l.strip()]
             top = sorted(cand, key=lambda x: (-x[0], x[1]))[:3]
+            # 관련도 순으로 문장을 고른 뒤 원래 줄 순서로 다시 정렬한다. 일부만 인용해도 원문 설명의 순서가 뒤집히지 않는다.
             picked = [l for ov, _, l in sorted(top, key=lambda x: x[1]) if ov > 0]
             if picked:
                 parts.append(f"[{c.id}]\n" + "\n".join(picked))

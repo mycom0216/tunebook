@@ -17,6 +17,7 @@ def split_case(doc: str, text: str) -> list[Chunk]:
     chunks: list[Chunk] = []
     heading, buf, title = "개요", [], ""
 
+    # 섹션 제목이 바뀌기 직전에 이전 본문을 확정하고, 파일 끝에서 마지막 본문도 확정한다. 사례 ID와 제목을 결합해 근거를 원문 섹션 단위로 다시 찾을 수 있다.
     def flush() -> None:
         body = "\n".join(buf).strip()
         if body:

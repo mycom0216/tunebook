@@ -36,6 +36,7 @@ class BM25:
         self.n = len(docs)
         df: Counter = Counter()
         for c in self.tf:
+            # 문서 빈도는 같은 문서에서 한 단어가 몇 번 나왔는지가 아니라 그 단어를 볼 수 있는 문서의 개수다. Counter의 키만 넘겨 문서별 중복을 제거한다.
             df.update(c.keys())
         self.df = df
 
